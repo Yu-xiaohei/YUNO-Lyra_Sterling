@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T10:58:38+08:00",
+  "updatedAt": "2026-12-06T10:58:50+08:00",
   "history": [
     {
       "date": "2026-11-03",
@@ -1057,42 +1057,45 @@
       "r1": 2699,
       "r2": 3459,
       "r3": 3459
+    },
+    {
+      "date": "2026-12-06",
+      "task": 1,
+      "lowest": 3029,
+      "r1": 3029,
+      "r2": 3029,
+      "r3": 3029
+    },
+    {
+      "date": "2026-12-06",
+      "task": 2,
+      "lowest": 4158,
+      "r1": 4158,
+      "r2": 4159,
+      "r3": 4159
+    },
+    {
+      "date": "2026-12-06",
+      "task": 3,
+      "lowest": 3107,
+      "r1": 3107,
+      "r2": 3107,
+      "r3": 3108
+    },
+    {
+      "date": "2026-12-06",
+      "task": 4,
+      "lowest": 2684,
+      "r1": 2684,
+      "r2": 3452,
+      "r3": 3452
     }
   ],
   "latest": [
     {
       "task": 1,
       "rank": 1,
-      "price": 2910,
-      "airline": "全日空 ANA",
-      "baggage": "2件托运行李 included",
-      "legs": [
-        {
-          "journey": 1,
-          "date": "2026-12-20",
-          "dep": "15:15",
-          "from": "PEK",
-          "arr": "19:35",
-          "to": "HND",
-          "duration": "3小时20分",
-          "seat": "787 3-3-3 31英寸"
-        },
-        {
-          "journey": 2,
-          "date": "2026-12-30",
-          "dep": "17:25",
-          "from": "HND",
-          "arr": "20:45",
-          "to": "PEK",
-          "duration": "4小时20分",
-          "seat": "787 3-3-3 34英寸"
-        }
-      ]
-    },
-    {
-      "task": 1,
-      "rank": 2,
-      "price": 3030,
+      "price": 3029,
       "airline": "国航 Air China",
       "baggage": "2件托运行李 included",
       "legs": [
@@ -1120,8 +1123,37 @@
     },
     {
       "task": 1,
+      "rank": 2,
+      "price": 3029,
+      "airline": "国航 Air China",
+      "baggage": "2件托运行李 included",
+      "legs": [
+        {
+          "journey": 1,
+          "date": "2026-12-20",
+          "dep": "17:15",
+          "from": "PEK",
+          "arr": "21:30",
+          "to": "HND",
+          "duration": "3小时15分",
+          "seat": "A330 2-4-2 31英寸"
+        },
+        {
+          "journey": 2,
+          "date": "2026-12-30",
+          "dep": "15:25",
+          "from": "HND",
+          "arr": "18:45",
+          "to": "PEK",
+          "duration": "4小时20分",
+          "seat": "A321neo 3-3 31英寸"
+        }
+      ]
+    },
+    {
+      "task": 1,
       "rank": 3,
-      "price": 3030,
+      "price": 3029,
       "airline": "国航 Air China",
       "baggage": "2件托运行李 included",
       "legs": [
@@ -1150,7 +1182,7 @@
     {
       "task": 2,
       "rank": 1,
-      "price": 3495,
+      "price": 4158,
       "airline": "全日空 ANA",
       "baggage": "2件托运行李 included",
       "legs": [
@@ -1189,7 +1221,7 @@
     {
       "task": 2,
       "rank": 2,
-      "price": 3496,
+      "price": 4159,
       "airline": "全日空 ANA",
       "baggage": "2件托运行李 included",
       "legs": [
@@ -1228,7 +1260,7 @@
     {
       "task": 2,
       "rank": 3,
-      "price": 3496,
+      "price": 4159,
       "airline": "全日空 ANA",
       "baggage": "2件托运行李 included",
       "legs": [
@@ -1267,7 +1299,7 @@
     {
       "task": 3,
       "rank": 1,
-      "price": 3104,
+      "price": 3107,
       "airline": "全日空 ANA",
       "baggage": "2件托运行李 included",
       "legs": [
@@ -1306,7 +1338,7 @@
     {
       "task": 3,
       "rank": 2,
-      "price": 3104,
+      "price": 3107,
       "airline": "全日空 ANA",
       "baggage": "2件托运行李 included",
       "legs": [
@@ -1345,7 +1377,7 @@
     {
       "task": 3,
       "rank": 3,
-      "price": 3105,
+      "price": 3108,
       "airline": "全日空 ANA",
       "baggage": "2件托运行李 included",
       "legs": [
@@ -1384,7 +1416,7 @@
     {
       "task": 4,
       "rank": 1,
-      "price": 2699,
+      "price": 2684,
       "airline": "全日空 ANA",
       "baggage": "2件托运行李 included",
       "legs": [
@@ -1413,7 +1445,7 @@
     {
       "task": 4,
       "rank": 2,
-      "price": 3459,
+      "price": 3452,
       "airline": "国航 Air China",
       "baggage": "2件托运行李 included",
       "legs": [
@@ -1442,7 +1474,7 @@
     {
       "task": 4,
       "rank": 3,
-      "price": 3459,
+      "price": 3452,
       "airline": "国航 Air China",
       "baggage": "2件托运行李 included",
       "legs": [
@@ -16136,6 +16168,442 @@
           "task": 4,
           "rank": 3,
           "price": 3459,
+          "airline": "国航 Air China",
+          "baggage": "2件托运行李 included",
+          "legs": [
+            {
+              "journey": 1,
+              "date": "2027-07-05",
+              "dep": "17:10",
+              "from": "PEK",
+              "arr": "21:30",
+              "to": "HND",
+              "duration": "3小时20分",
+              "seat": "A330 2-4-2 31英寸"
+            },
+            {
+              "journey": 2,
+              "date": "2027-07-18",
+              "dep": "08:30",
+              "from": "HND",
+              "arr": "11:20",
+              "to": "PEK",
+              "duration": "3小时50分",
+              "seat": "A330 2-4-2 31英寸"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "task": 1,
+      "updatedAt": "2026-12-06T10:58:50+08:00",
+      "options": [
+        {
+          "task": 1,
+          "rank": 1,
+          "price": 3029,
+          "airline": "国航 Air China",
+          "baggage": "2件托运行李 included",
+          "legs": [
+            {
+              "journey": 1,
+              "date": "2026-12-20",
+              "dep": "17:15",
+              "from": "PEK",
+              "arr": "21:30",
+              "to": "HND",
+              "duration": "3小时15分",
+              "seat": "A330 2-4-2 31英寸"
+            },
+            {
+              "journey": 2,
+              "date": "2026-12-30",
+              "dep": "18:00",
+              "from": "HND",
+              "arr": "21:10",
+              "to": "PEK",
+              "duration": "4小时10分",
+              "seat": "A321neo 3-3 31英寸"
+            }
+          ]
+        },
+        {
+          "task": 1,
+          "rank": 2,
+          "price": 3029,
+          "airline": "国航 Air China",
+          "baggage": "2件托运行李 included",
+          "legs": [
+            {
+              "journey": 1,
+              "date": "2026-12-20",
+              "dep": "17:15",
+              "from": "PEK",
+              "arr": "21:30",
+              "to": "HND",
+              "duration": "3小时15分",
+              "seat": "A330 2-4-2 31英寸"
+            },
+            {
+              "journey": 2,
+              "date": "2026-12-30",
+              "dep": "15:25",
+              "from": "HND",
+              "arr": "18:45",
+              "to": "PEK",
+              "duration": "4小时20分",
+              "seat": "A321neo 3-3 31英寸"
+            }
+          ]
+        },
+        {
+          "task": 1,
+          "rank": 3,
+          "price": 3029,
+          "airline": "国航 Air China",
+          "baggage": "2件托运行李 included",
+          "legs": [
+            {
+              "journey": 1,
+              "date": "2026-12-20",
+              "dep": "17:15",
+              "from": "PEK",
+              "arr": "21:30",
+              "to": "HND",
+              "duration": "3小时15分",
+              "seat": "A330 2-4-2 31英寸"
+            },
+            {
+              "journey": 2,
+              "date": "2026-12-30",
+              "dep": "14:20",
+              "from": "HND",
+              "arr": "17:45",
+              "to": "PEK",
+              "duration": "4小时25分",
+              "seat": "A330 2-4-2 31英寸"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "task": 2,
+      "updatedAt": "2026-12-06T10:58:50+08:00",
+      "options": [
+        {
+          "task": 2,
+          "rank": 1,
+          "price": 4158,
+          "airline": "全日空 ANA",
+          "baggage": "2件托运行李 included",
+          "legs": [
+            {
+              "journey": 1,
+              "date": "2026-12-20",
+              "dep": "15:15",
+              "from": "PEK",
+              "arr": "19:35",
+              "to": "HND",
+              "duration": "3小时20分",
+              "seat": "787 3-3-3 31英寸"
+            },
+            {
+              "journey": 2,
+              "date": "2026-12-25",
+              "dep": "06:40",
+              "from": "HND",
+              "arr": "08:00",
+              "to": "UKB",
+              "duration": "1小时20分",
+              "seat": "A321 3-3 31英寸"
+            },
+            {
+              "journey": 3,
+              "date": "2026-12-30",
+              "dep": "09:55",
+              "from": "KIX",
+              "arr": "12:40",
+              "to": "PEK",
+              "duration": "3小时45分",
+              "seat": "767 2-3-2 31英寸"
+            }
+          ]
+        },
+        {
+          "task": 2,
+          "rank": 2,
+          "price": 4159,
+          "airline": "全日空 ANA",
+          "baggage": "2件托运行李 included",
+          "legs": [
+            {
+              "journey": 1,
+              "date": "2026-12-20",
+              "dep": "15:15",
+              "from": "PEK",
+              "arr": "19:35",
+              "to": "HND",
+              "duration": "3小时20分",
+              "seat": "787 3-3-3 31英寸"
+            },
+            {
+              "journey": 2,
+              "date": "2026-12-25",
+              "dep": "06:20",
+              "from": "HND",
+              "arr": "07:30",
+              "to": "ITM",
+              "duration": "1小时10分",
+              "seat": "A321 3-3 31英寸"
+            },
+            {
+              "journey": 3,
+              "date": "2026-12-30",
+              "dep": "09:55",
+              "from": "KIX",
+              "arr": "12:40",
+              "to": "PEK",
+              "duration": "3小时45分",
+              "seat": "767 2-3-2 31英寸"
+            }
+          ]
+        },
+        {
+          "task": 2,
+          "rank": 3,
+          "price": 4159,
+          "airline": "全日空 ANA",
+          "baggage": "2件托运行李 included",
+          "legs": [
+            {
+              "journey": 1,
+              "date": "2026-12-20",
+              "dep": "15:15",
+              "from": "PEK",
+              "arr": "19:35",
+              "to": "HND",
+              "duration": "3小时20分",
+              "seat": "787 3-3-3 31英寸"
+            },
+            {
+              "journey": 2,
+              "date": "2026-12-25",
+              "dep": "14:00",
+              "from": "HND",
+              "arr": "15:10",
+              "to": "ITM",
+              "duration": "1小时10分",
+              "seat": "A321 3-3 31英寸"
+            },
+            {
+              "journey": 3,
+              "date": "2026-12-30",
+              "dep": "09:55",
+              "from": "KIX",
+              "arr": "12:40",
+              "to": "PEK",
+              "duration": "3小时45分",
+              "seat": "767 2-3-2 31英寸"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "task": 3,
+      "updatedAt": "2026-12-06T10:58:50+08:00",
+      "options": [
+        {
+          "task": 3,
+          "rank": 1,
+          "price": 3107,
+          "airline": "全日空 ANA",
+          "baggage": "2件托运行李 included",
+          "legs": [
+            {
+              "journey": 1,
+              "date": "2026-12-20",
+              "dep": "14:25",
+              "from": "PEK",
+              "arr": "18:25",
+              "to": "KIX",
+              "duration": "3小时",
+              "seat": "767 2-3-2 31英寸"
+            },
+            {
+              "journey": 2,
+              "date": "2026-12-25",
+              "dep": "07:05",
+              "from": "UKB",
+              "arr": "08:15",
+              "to": "HND",
+              "duration": "1小时10分",
+              "seat": "A321 3-3 31英寸"
+            },
+            {
+              "journey": 3,
+              "date": "2026-12-30",
+              "dep": "17:25",
+              "from": "HND",
+              "arr": "20:45",
+              "to": "PEK",
+              "duration": "4小时20分",
+              "seat": "787 3-3-3 34英寸"
+            }
+          ]
+        },
+        {
+          "task": 3,
+          "rank": 2,
+          "price": 3107,
+          "airline": "全日空 ANA",
+          "baggage": "2件托运行李 included",
+          "legs": [
+            {
+              "journey": 1,
+              "date": "2026-12-20",
+              "dep": "14:25",
+              "from": "PEK",
+              "arr": "18:25",
+              "to": "KIX",
+              "duration": "3小时",
+              "seat": "767 2-3-2 31英寸"
+            },
+            {
+              "journey": 2,
+              "date": "2026-12-25",
+              "dep": "21:20",
+              "from": "UKB",
+              "arr": "22:30",
+              "to": "HND",
+              "duration": "1小时10分",
+              "seat": "A321 3-3 31英寸"
+            },
+            {
+              "journey": 3,
+              "date": "2026-12-30",
+              "dep": "17:25",
+              "from": "HND",
+              "arr": "20:45",
+              "to": "PEK",
+              "duration": "4小时20分",
+              "seat": "787 3-3-3 34英寸"
+            }
+          ]
+        },
+        {
+          "task": 3,
+          "rank": 3,
+          "price": 3108,
+          "airline": "全日空 ANA",
+          "baggage": "2件托运行李 included",
+          "legs": [
+            {
+              "journey": 1,
+              "date": "2026-12-20",
+              "dep": "14:25",
+              "from": "PEK",
+              "arr": "18:25",
+              "to": "KIX",
+              "duration": "3小时",
+              "seat": "767 2-3-2 31英寸"
+            },
+            {
+              "journey": 2,
+              "date": "2026-12-25",
+              "dep": "07:05",
+              "from": "ITM",
+              "arr": "08:10",
+              "to": "HND",
+              "duration": "1小时05分",
+              "seat": "A321 3-3 31英寸"
+            },
+            {
+              "journey": 3,
+              "date": "2026-12-30",
+              "dep": "17:25",
+              "from": "HND",
+              "arr": "20:45",
+              "to": "PEK",
+              "duration": "4小时20分",
+              "seat": "787 3-3-3 34英寸"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "task": 4,
+      "updatedAt": "2026-12-06T10:58:50+08:00",
+      "options": [
+        {
+          "task": 4,
+          "rank": 1,
+          "price": 2684,
+          "airline": "全日空 ANA",
+          "baggage": "2件托运行李 included",
+          "legs": [
+            {
+              "journey": 1,
+              "date": "2027-07-05",
+              "dep": "08:20",
+              "from": "PEK",
+              "arr": "12:55",
+              "to": "HND",
+              "duration": "3小时35分",
+              "seat": "767 2-3-2 31英寸"
+            },
+            {
+              "journey": 2,
+              "date": "2027-07-18",
+              "dep": "08:55",
+              "from": "HND",
+              "arr": "12:00",
+              "to": "PEK",
+              "duration": "4小时05分",
+              "seat": "777 2-4-3 34英寸"
+            }
+          ]
+        },
+        {
+          "task": 4,
+          "rank": 2,
+          "price": 3452,
+          "airline": "国航 Air China",
+          "baggage": "2件托运行李 included",
+          "legs": [
+            {
+              "journey": 1,
+              "date": "2027-07-05",
+              "dep": "08:05",
+              "from": "PEK",
+              "arr": "12:25",
+              "to": "HND",
+              "duration": "3小时20分",
+              "seat": "A330 2-4-2 31英寸"
+            },
+            {
+              "journey": 2,
+              "date": "2027-07-18",
+              "dep": "08:30",
+              "from": "HND",
+              "arr": "11:20",
+              "to": "PEK",
+              "duration": "3小时50分",
+              "seat": "A330 2-4-2 31英寸"
+            }
+          ]
+        },
+        {
+          "task": 4,
+          "rank": 3,
+          "price": 3452,
           "airline": "国航 Air China",
           "baggage": "2件托运行李 included",
           "legs": [
