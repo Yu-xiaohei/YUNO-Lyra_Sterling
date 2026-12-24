@@ -22,12 +22,12 @@
   };
   const galleries = { 1: ["shinjuku", "beijing"], 2: ["tower", "osaka", "wall"], 3: ["dotonbori", "sensoji", "palace"], 4: ["skytree", "summer"] };
   const tasks = [
-    { id: 1, tab: "北京 ⇄ 东京", sub: "12.20 — 12.30", title: "北京 ⇄ 东京", dates: "2026.12.20 — 12.30", days: "11 天行程", type: "往返直飞", stops: [["北京", "BEIJING"], ["东京", "TOKYO"], ["北京", "BEIJING"]], image: "东京 · TOKYO", period: "2026 冬季" },
-    { id: 2, tab: "北京 → 东京 → 大阪 → 北京", sub: "12.20 / 25 / 30", title: "北京 → 东京 → 大阪 → 北京", dates: "2026.12.20 / 12.25 / 12.30", days: "11 天行程", type: "多城市联程", stops: [["北京", "BEIJING"], ["东京", "TOKYO"], ["大阪", "OSAKA"], ["北京", "BEIJING"]], image: "日本 · JAPAN", period: "2026 冬季" },
-    { id: 3, tab: "北京 → 大阪 → 东京 → 北京", sub: "12.20 / 25 / 30", title: "北京 → 大阪 → 东京 → 北京", dates: "2026.12.20 / 12.25 / 12.30", days: "11 天行程", type: "多城市联程", stops: [["北京", "BEIJING"], ["大阪", "OSAKA"], ["东京", "TOKYO"], ["北京", "BEIJING"]], image: "日本 · JAPAN", period: "2026 冬季" },
+    { id: 1, archived: true, tab: "北京 ⇄ 东京", sub: "12.20 — 12.30", title: "北京 ⇄ 东京", dates: "2026.12.20 — 12.30", days: "11 天行程", type: "往返直飞", stops: [["北京", "BEIJING"], ["东京", "TOKYO"], ["北京", "BEIJING"]], image: "东京 · TOKYO", period: "2026 冬季" },
+    { id: 2, archived: true, tab: "北京 → 东京 → 大阪 → 北京", sub: "12.20 / 25 / 30", title: "北京 → 东京 → 大阪 → 北京", dates: "2026.12.20 / 12.25 / 12.30", days: "11 天行程", type: "多城市联程", stops: [["北京", "BEIJING"], ["东京", "TOKYO"], ["大阪", "OSAKA"], ["北京", "BEIJING"]], image: "日本 · JAPAN", period: "2026 冬季" },
+    { id: 3, archived: true, tab: "北京 → 大阪 → 东京 → 北京", sub: "12.20 / 25 / 30", title: "北京 → 大阪 → 东京 → 北京", dates: "2026.12.20 / 12.25 / 12.30", days: "11 天行程", type: "多城市联程", stops: [["北京", "BEIJING"], ["大阪", "OSAKA"], ["东京", "TOKYO"], ["北京", "BEIJING"]], image: "日本 · JAPAN", period: "2026 冬季" },
     { id: 4, tab: "北京 ⇄ 东京", sub: "07.05 — 07.18", title: "北京 ⇄ 东京", dates: "2027.07.05 — 07.18", days: "14 天行程", type: "往返直飞", stops: [["北京", "BEIJING"], ["东京", "TOKYO"], ["北京", "BEIJING"]], image: "东京 · TOKYO", period: "2027 夏季" }
   ];
-  const state = { data: null, task: 1, period: 30, ranks: new Set([1, 2, 3]), switching: false, pendingTask: null, gallery: {}, recordDates: {} };
+  const state = { data: null, task: 4, view: "active", period: 30, ranks: new Set([1, 2, 3]), switching: false, pendingTask: null, gallery: {}, recordDates: {} };
   const disclosureJobs = new Map();
   let panelContext = null;
   let archiveContext = null;
@@ -144,16 +144,39 @@
     if (window.gsap) gsap.killTweensOf($$("*", $("#task-panel")));
   }
   function renderTabs() {
-    $("#task-tabs").style.setProperty("--active-index", state.task - 1);
-    $("#task-tabs").innerHTML = tasks.map(task => {
-      const points = history(task.id);
-      const route = `<span class="tab-route-row">${task.tab}</span>`;
-      return `<button class="tab" id="tab-${task.id}" role="tab" aria-controls="task-panel" aria-selected="${task.id === state.task}" tabindex="${task.id === state.task ? 0 : -1}" data-task="${task.id}"><span class="tab-num">0${task.id}</span><span class="tab-text"><span class="tab-title">${route}</span><span class="tab-sub">${task.sub}</span></span><span class="tab-price">${money(points.at(-1)?.lowest)}</span></button>`;
-    }).join("");
+    const historyView = state.view !== "active";
+    $("#task-tabs").style.setProperty("--active-index", historyView ? 1 : 0);
+    const task = tasks.find(t => t.id === 4);
+    const points = history(4);
+    $("#task-tabs").innerHTML =
+      `<button class="tab" id="tab-4" role="tab" aria-controls="task-panel" aria-selected="${!historyView}" tabindex="${!historyView ? 0 : -1}" data-task="4"><span class="tab-num">04</span><span class="tab-text"><span class="tab-title"><span class="tab-route-row">${task.tab}</span></span><span class="tab-sub">${task.sub} · 盯价中</span></span><span class="tab-price">${money(points.at(-1)?.lowest)}</span></button>` +
+      `<button class="tab" id="tab-history" role="tab" aria-controls="task-panel" aria-selected="${historyView}" tabindex="${historyView ? 0 : -1}" data-view="history"><span class="tab-num">${icon("archive")}</span><span class="tab-text"><span class="tab-title"><span class="tab-route-row">更多历史任务</span></span><span class="tab-sub">已归档 3 个过期任务</span></span></button>`;
     positionActiveTab(false);
   }
+  function renderHistory() {
+    $("#task-panel").setAttribute("aria-labelledby", "tab-history");
+    const cards = tasks.filter(t => t.archived).map(task => {
+      const points = history(task.id), last = points.at(-1);
+      const min = points.length ? Math.min(...points.map(p => p.lowest)) : null;
+      return `<button class="archive-card reveal" data-task="${task.id}"><span class="archive-card-top"><span class="tab-num">0${task.id}</span><span class="archive-badge">已归档</span></span><strong>${task.title}</strong><span class="archive-card-sub">${task.dates} · ${task.type}</span><span class="archive-card-stats"><span>最后记录 ${last?.date ?? "—"}<strong>${money(last?.lowest)}</strong></span><span>历史最低<strong>${money(min)}</strong></span><span>记录 ${points.length} 天</span></span></button>`;
+    }).join("");
+    $("#task-panel").innerHTML = `<div class="route-header reveal"><div><div class="route-kicker">更多历史任务<span>已归档</span></div><h2 id="route-title">历史任务</h2><div class="trip-meta"><span>${icon("archive")}以下 3 个任务首程日期已过期，已停止盯价，历史价格与航班方案完整保留。点开可查看走势与记录。</span></div></div></div><div class="archive-grid">${cards}</div>`;
+    icons();
+  }
+  function switchView(view, focus = false) {
+    if (state.switching) return;
+    state.view = view;
+    renderTabs();
+    cleanup();
+    if (view === "history") renderHistory(); else renderPanel();
+    if (focus) $(view === "history" ? "#tab-history" : "#tab-4")?.focus();
+    const url = new URL(location.href);
+    url.hash = view === "history" ? "history" : "task-4";
+    historyReplace(url);
+    $("#live-status").textContent = view === "history" ? "已切换到更多历史任务" : "已切换到盯价中的行程";
+  }
   function positionActiveTab(animate = true) {
-    const nav = $(".task-nav"), tab = $(`.tab[data-task="${state.task}"]`);
+    const nav = $(".task-nav"), tab = state.view === "active" ? $(`.tab[data-task="4"]`) : $("#tab-history");
     if (nav && tab && nav.scrollWidth > nav.clientWidth) {
       nav.scrollTo({ left: tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2, behavior: animate && motion() ? "smooth" : "instant" });
     }
@@ -162,6 +185,7 @@
     return `<div class="metric"${kind ? ` data-metric="${kind}"` : ""}><div class="metric-label">${icon(name)}${label}</div><div class="metric-value">${value}</div><div class="metric-note">${note}</div></div>`;
   }
   function renderPanel(animate = true, animateChange = true) {
+    if (state.view === "history") { renderHistory(); return; }
     const task = tasks.find(t => t.id === state.task);
     const points = history(task.id), options = rows(task.id), last = points.at(-1), previous = points.at(-2);
     const low = last?.lowest, min = points.filter(p => numeric(p.lowest)).map(p => p.lowest);
@@ -177,14 +201,14 @@
     $("#task-panel").setAttribute("aria-labelledby", `tab-${task.id}`);
     $("#task-panel").innerHTML = `
       <div class="route-header reveal">
-        <div><div class="route-kicker">行程 0${task.id}<span>${task.period}</span></div>
+        <div><div class="route-kicker">行程 0${task.id}<span>${task.period}</span>${task.archived ? "<span>已归档 · 已停止盯价</span>" : ""}</div>
         <h2 id="route-title">${task.title}</h2>
         <div class="trip-meta"><span>${icon("calendar-days")}${task.dates}</span><span>${icon("clock-3")}${task.days}</span><span>${icon("route")}${task.type}</span></div>
         <div class="route-stops">${task.stops.map((stop, i) => `${i ? `<span class="route-connector">${icon("plane")}</span>` : ""}<div class="route-stop"><strong>${stop[0]}</strong><small>${stop[1]}</small></div>`).join("")}</div></div>
         ${galleryCard(task.id)}
       </div>
       <div class="metrics reveal">
-        ${metric("当日最低价", numeric(low) ? `<span class="currency">¥</span><span class="count-value" data-value="${low}">${low.toLocaleString("zh-CN")}</span>` : "—", esc(dateLabel), "ticket", "current")}
+        ${metric(task.archived ? "最后记录最低价" : "当日最低价", numeric(low) ? `<span class="currency">¥</span><span class="count-value" data-value="${low}">${low.toLocaleString("zh-CN")}</span>` : "—", esc(dateLabel), "ticket", "current")}
         ${metric("较上次记录", differenceLabel, previous ? `对比 ${esc(previous.date)}` : "基准日 · 暂无对比记录", "arrow-down-up", "change")}
         ${metric("历史最低价", numeric(allTime) ? `<span class="record-value"><span class="currency">¥</span>${allTime.toLocaleString("zh-CN")}<span class="record-underline" aria-hidden="true"></span></span>` : "—", `本行程已记录 ${points.length} 天`, "chart-no-axes-combined", "record")}
         ${metric("更新时间", `<time class="updated-time" datetime="${esc(stamp.value)}" title="北京时间">${stamp.value ? `<span class="time-digit">${stamp.time.slice(0, 2)}</span><span>:</span><span class="time-digit">${stamp.time.slice(3)}</span>` : stamp.time}</time>`, esc(stamp.date), "clock-3", "updated")}
@@ -194,7 +218,7 @@
           <div class="section-top"><div><h3 id="chart-heading">价格走势</h3><div class="section-sub">前三名每日总价</div></div><div class="period-control" aria-label="价格记录范围">${(task.id === 4 ? [7, 30, 90, 0] : [7, 30, 0]).map(p => `<button data-period="${p}" aria-pressed="${state.period === p}">${p ? `${p} 天` : "全部"}</button>`).join("")}</div></div>
           <div id="chart-area"></div>
         </section>
-        <section class="insight" aria-labelledby="insight-heading"><div class="section-top"><div><h3 id="insight-heading">今日价格对比</h3><div class="section-sub">同一行程，选一个更合适的价格</div></div>${icon("list-filter")}</div>
+        <section class="insight" aria-labelledby="insight-heading"><div class="section-top"><div><h3 id="insight-heading">${task.archived ? "最后记录价格对比" : "今日价格对比"}</h3><div class="section-sub">同一行程，选一个更合适的价格</div></div>${icon("list-filter")}</div>
           <div class="insight-rows">${options.map((r, i) => `<div class="insight-row" style="--rank-color:${["var(--accent)", "var(--orange)", "var(--pink)"][i % 3]}"><span class="rank-label">第 ${r.rank} 名</span><div class="bar-track"><div class="bar-fill" style="width:${numeric(r.price) && Math.max(...values) > 0 ? r.price / Math.max(...values) * 100 : 0}%"></div></div><span class="bar-price">${money(r.price)}</span></div>`).join("") || `<p class="section-sub">暂无候选记录</p>`}</div>
           <div class="price-gap"><span>最高与最低相差</span><strong>${money(spread)}</strong></div>
         </section>
@@ -469,17 +493,13 @@
   }
   function switchTask(id, focus = false) {
     if (state.switching) { state.pendingTask = { id, focus }; return; }
-    if (id === state.task) return;
+    if (id === state.task && state.view !== "history") return;
     const previous = state.task;
     state.task = id;
+    state.view = id === 4 ? "active" : "history-detail";
     if (id !== 4 && state.period === 90) state.period = 30;
-    $("#task-tabs").style.setProperty("--active-index", id - 1);
-    $$(".tab").forEach(tab => {
-      const selected = +tab.dataset.task === id;
-      tab.setAttribute("aria-selected", selected);
-      tab.tabIndex = selected ? 0 : -1;
-      if (selected && focus) tab.focus();
-    });
+    renderTabs();
+    if (focus) $(id === 4 ? "#tab-4" : "#tab-history")?.focus();
     positionActiveTab();
     const finish = () => {
       cleanup();
@@ -641,7 +661,8 @@
     state.data = data;
     if (initial) {
       const requested = Number(location.hash.match(/^#task-([1-4])$/)?.[1]);
-      if (requested) state.task = requested;
+      if (requested) { state.task = requested; state.view = requested === 4 ? "active" : "history-detail"; }
+      if (location.hash === "#history") state.view = "history";
     }
     renderTabs(); renderPanel(initial, false);
     if (initial || previousChange !== $(".price-change")?.textContent) animatePriceChange(initial ? .32 : 0);
@@ -738,6 +759,8 @@
     if (galleryStep) changeGallery(+galleryStep.dataset.galleryStep);
     const galleryIndex = event.target.closest("[data-gallery-index]");
     if (galleryIndex) changeGallery(1, +galleryIndex.dataset.galleryIndex);
+    const viewTab = event.target.closest("[data-view]");
+    if (viewTab) switchView(viewTab.dataset.view);
     const tab = event.target.closest("[data-task]");
     if (tab) switchTask(+tab.dataset.task);
     const disclosure = event.target.closest(".option-trigger,.journey-trigger");
@@ -762,9 +785,12 @@
   $("#task-tabs").addEventListener("keydown", event => {
     const current = event.target.closest("[role=tab]");
     if (!current) return;
-    const id = +current.dataset.task;
-    const next = { ArrowRight: id % 4 + 1, ArrowLeft: (id + 2) % 4 + 1, Home: 1, End: 4 }[event.key];
-    if (next) { event.preventDefault(); switchTask(next, true); }
+    const isHistory = current.id === "tab-history";
+    if (["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) {
+      event.preventDefault();
+      const toHistory = event.key === "End" || ((event.key === "ArrowRight") !== isHistory && event.key !== "Home");
+      switchView(toHistory ? "history" : "active", true);
+    }
   });
   const themeButton = $("#theme-toggle");
   function setTheme(theme) {
@@ -784,8 +810,10 @@
   });
   matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", reducedFinal);
   window.addEventListener("hashchange", () => {
+    if (!state.data) return;
+    if (location.hash === "#history") { switchView("history"); return; }
     const id = Number(location.hash.match(/^#task-([1-4])$/)?.[1]);
-    if (id && state.data) switchTask(id);
+    if (id) switchTask(id);
   });
   let resizeTimer;
   window.addEventListener("resize", () => {
