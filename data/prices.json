@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T10:52:42+08:00",
+  "updatedAt": "2026-12-27T10:52:31+08:00",
   "history": [
     {
       "date": "2026-11-03",
@@ -1585,6 +1585,14 @@
       "r1": 3407,
       "r2": 3562,
       "r3": 3582
+    },
+    {
+      "date": "2026-12-27",
+      "task": 4,
+      "lowest": 2882,
+      "r1": 2882,
+      "r2": 3182,
+      "r3": 3560
     }
   ],
   "latest": [
@@ -1975,7 +1983,7 @@
     {
       "task": 4,
       "rank": 1,
-      "price": 3407,
+      "price": 2882,
       "airline": "全日空 ANA",
       "baggage": "2件托运行李 included",
       "legs": [
@@ -2004,7 +2012,36 @@
     {
       "task": 4,
       "rank": 2,
-      "price": 3562,
+      "price": 3182,
+      "airline": "全日空 ANA",
+      "baggage": "2件托运行李 included",
+      "legs": [
+        {
+          "journey": 1,
+          "date": "2027-07-05",
+          "dep": "15:10",
+          "from": "PEK",
+          "arr": "19:35",
+          "to": "HND",
+          "duration": "3小时25分",
+          "seat": "777 2-4-3，座椅间距34英寸"
+        },
+        {
+          "journey": 2,
+          "date": "2027-07-18",
+          "dep": "08:55",
+          "from": "HND",
+          "arr": "12:00",
+          "to": "PEK",
+          "duration": "4小时5分",
+          "seat": "777 2-4-3，座椅间距34英寸"
+        }
+      ]
+    },
+    {
+      "task": 4,
+      "rank": 3,
+      "price": 3560,
       "airline": "日本航空 Japan Airlines",
       "baggage": "2件托运行李 included（每件23kg）",
       "legs": [
@@ -2017,35 +2054,6 @@
           "to": "HND",
           "duration": "3小时30分",
           "seat": "787 2-4-2，座椅间距33英寸"
-        },
-        {
-          "journey": 2,
-          "date": "2027-07-18",
-          "dep": "08:50",
-          "from": "HND",
-          "arr": "12:00",
-          "to": "PEK",
-          "duration": "4小时10分",
-          "seat": "787 2-4-2，座椅间距33英寸"
-        }
-      ]
-    },
-    {
-      "task": 4,
-      "rank": 3,
-      "price": 3582,
-      "airline": "日本航空 Japan Airlines",
-      "baggage": "2件托运行李 included（每件23kg）",
-      "legs": [
-        {
-          "journey": 1,
-          "date": "2027-07-05",
-          "dep": "08:25",
-          "from": "PEK",
-          "arr": "12:55",
-          "to": "HND",
-          "duration": "3小时30分",
-          "seat": "737 3-3，座椅间距31英寸"
         },
         {
           "journey": 2,
@@ -24485,6 +24493,100 @@
               "to": "HND",
               "duration": "3小时30分",
               "seat": "737 3-3，座椅间距31英寸"
+            },
+            {
+              "journey": 2,
+              "date": "2027-07-18",
+              "dep": "08:50",
+              "from": "HND",
+              "arr": "12:00",
+              "to": "PEK",
+              "duration": "4小时10分",
+              "seat": "787 2-4-2，座椅间距33英寸"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "task": 4,
+      "updatedAt": "2026-12-27T10:52:31+08:00",
+      "options": [
+        {
+          "task": 4,
+          "rank": 1,
+          "price": 2882,
+          "airline": "全日空 ANA",
+          "baggage": "2件托运行李 included",
+          "legs": [
+            {
+              "journey": 1,
+              "date": "2027-07-05",
+              "dep": "08:20",
+              "from": "PEK",
+              "arr": "12:55",
+              "to": "HND",
+              "duration": "3小时35分",
+              "seat": "767 2-3-2，座椅间距31英寸"
+            },
+            {
+              "journey": 2,
+              "date": "2027-07-18",
+              "dep": "08:55",
+              "from": "HND",
+              "arr": "12:00",
+              "to": "PEK",
+              "duration": "4小时5分",
+              "seat": "777 2-4-3，座椅间距34英寸"
+            }
+          ]
+        },
+        {
+          "task": 4,
+          "rank": 2,
+          "price": 3182,
+          "airline": "全日空 ANA",
+          "baggage": "2件托运行李 included",
+          "legs": [
+            {
+              "journey": 1,
+              "date": "2027-07-05",
+              "dep": "15:10",
+              "from": "PEK",
+              "arr": "19:35",
+              "to": "HND",
+              "duration": "3小时25分",
+              "seat": "777 2-4-3，座椅间距34英寸"
+            },
+            {
+              "journey": 2,
+              "date": "2027-07-18",
+              "dep": "08:55",
+              "from": "HND",
+              "arr": "12:00",
+              "to": "PEK",
+              "duration": "4小时5分",
+              "seat": "777 2-4-3，座椅间距34英寸"
+            }
+          ]
+        },
+        {
+          "task": 4,
+          "rank": 3,
+          "price": 3560,
+          "airline": "日本航空 Japan Airlines",
+          "baggage": "2件托运行李 included（每件23kg）",
+          "legs": [
+            {
+              "journey": 1,
+              "date": "2027-07-05",
+              "dep": "16:20",
+              "from": "PEK",
+              "arr": "20:50",
+              "to": "HND",
+              "duration": "3小时30分",
+              "seat": "787 2-4-2，座椅间距33英寸"
             },
             {
               "journey": 2,
